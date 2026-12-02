@@ -3,7 +3,7 @@ CC ?= gcc
 AS ?= as
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Iinclude
 CFLAGS ?= -O2 -Wall -Wextra -Iinclude
-LDFLAGS ?= -lz -lstdc++fs
+LDFLAGS ?= -lz
 
 BUILD := build
 BIN := $(BUILD)/stillvault
