@@ -28,3 +28,5 @@ stillvault_crc32:
     not     %eax
     ret
     .size stillvault_crc32, .-stillvault_crc32
+
+    .section .note.GNU-stack,"",@progbits
