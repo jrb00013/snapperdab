@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-namespace stillvault {
+namespace snapperdab {
 inline std::string json_escape(const std::string &s) {
   std::string o; o.reserve(s.size());
   for (char c : s) {

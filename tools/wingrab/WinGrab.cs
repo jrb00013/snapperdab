@@ -1,4 +1,4 @@
-// WinGrab — BitBlt a window client area to a 32-bit BMP (StillVault companion)
+// WinGrab — BitBlt a window client area to a 32-bit BMP (Snapperdab companion)
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;

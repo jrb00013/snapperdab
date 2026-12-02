@@ -1,4 +1,4 @@
-#include "stillvault/png_write.hpp"
+#include "snapperdab/png_write.hpp"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -46,7 +46,7 @@ static int write_chunk(FILE *f, const char *type, const uint8_t *data, uint32_t 
   return 0;
 }
 
-int stillvault_write_png_bgra(const char *path, int width, int height,
+int snapperdab_write_png_bgra(const char *path, int width, int height,
                               const uint8_t *bgra, size_t bgra_bytes) {
   if (!path || width <= 0 || height <= 0 || !bgra) return -1;
   size_t need = (size_t)width * (size_t)height * 4u;

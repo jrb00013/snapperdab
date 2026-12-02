@@ -6,7 +6,7 @@ CFLAGS ?= -O2 -Wall -Wextra -Iinclude
 LDFLAGS ?= -lz
 
 BUILD := build
-BIN := $(BUILD)/stillvault
+BIN := $(BUILD)/snapperdab
 
 ASM_SRC := src/asm/frame_crc32.S
 ASM_OBJ := $(BUILD)/frame_crc32.o

@@ -1,9 +1,9 @@
 #pragma once
-#include "stillvault/types.hpp"
+#include "snapperdab/types.hpp"
 #include <cstdint>
 #include <string>
 
-namespace stillvault {
+namespace snapperdab {
 
 struct IngestResult {
   bool kept = false;
@@ -19,4 +19,4 @@ IngestResult ingest_frame(const std::string &session_dir,
                           uint32_t last_crc,
                           bool force);
 
-} // namespace stillvault
+} // namespace snapperdab

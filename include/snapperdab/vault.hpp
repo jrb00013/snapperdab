@@ -1,9 +1,9 @@
 #pragma once
-#include "stillvault/types.hpp"
+#include "snapperdab/types.hpp"
 #include <optional>
 #include <string>
 
-namespace stillvault {
+namespace snapperdab {
 
 VaultPaths vault_paths(const std::string &root);
 bool vault_init(const std::string &root, const std::string &game, const std::string &iso_hint);
@@ -19,4 +19,4 @@ bool session_append_index(const std::string &session_dir,
 bool session_write_meta(const std::string &session_dir, const SessionMeta &meta);
 SessionMeta session_read_meta(const std::string &session_dir);
 
-} // namespace stillvault
+} // namespace snapperdab

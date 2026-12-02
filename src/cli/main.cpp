@@ -1,9 +1,9 @@
-#include "stillvault/bgra_file.hpp"
-#include "stillvault/ingest.hpp"
-#include "stillvault/time_util.hpp"
-#include "stillvault/vault.hpp"
-#include "stillvault/version.hpp"
-#include "stillvault/last_crc.hpp"
+#include "snapperdab/bgra_file.hpp"
+#include "snapperdab/ingest.hpp"
+#include "snapperdab/time_util.hpp"
+#include "snapperdab/vault.hpp"
+#include "snapperdab/version.hpp"
+#include "snapperdab/last_crc.hpp"
 #include <chrono>
 #include <cstdlib>
 #include <filesystem>
@@ -12,11 +12,11 @@
 #include <thread>
 
 namespace fs = std::filesystem;
-using namespace stillvault;
+using namespace snapperdab;
 
 static void usage() {
   std::cerr
-      << "stillvault " << STILLVAULT_VERSION_STRING << "\n"
+      << "snapperdab " << SNAPPERDAB_VERSION_STRING << "\n"
       << "  init   --game NAME [--iso HINT] --out DIR\n"
       << "  session --vault DIR [--window TITLE] [--interval-ms N]\n"
       << "  ingest --session DIR --bmp FILE | --bgra FILE [--force]\n"
@@ -120,11 +120,11 @@ static int cmd_grab(int argc, char **argv) {
   auto session = session_create(vault, seed);
   auto meta = session_read_meta(session);
   uint32_t last_crc = read_last_kept_crc(session);
-  const char *wingrab = std::getenv("STILLVAULT_WINGRAB");
+  const char *wingrab = std::getenv("SNAPPERDAB_WINGRAB");
   std::string grabber = wingrab ? wingrab : "tools/wingrab/WinGrab.exe";
 
   for (int i = 0; i < count; ++i) {
-    auto tmp = fs::temp_directory_path() / ("stillvault-frame-" + std::to_string(i) + ".bmp");
+    auto tmp = fs::temp_directory_path() / ("snapperdab-frame-" + std::to_string(i) + ".bmp");
     std::string cmd = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/wingrab.ps1 -Window \"" +
                       window + "\" -OutFile \"" + tmp.string() + "\"";
     // Prefer exe if present

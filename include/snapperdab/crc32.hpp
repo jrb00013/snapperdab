@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-uint32_t stillvault_crc32(const void *data, size_t len);
+uint32_t snapperdab_crc32(const void *data, size_t len);
 
 #ifdef __cplusplus
 }

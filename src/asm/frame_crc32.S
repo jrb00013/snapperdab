@@ -1,10 +1,10 @@
-/* stillvault_crc32(const void *data, size_t len) -> uint32_t
+/* snapperdab_crc32(const void *data, size_t len) -> uint32_t
  * rdi = data, rsi = len. IEEE CRC-32 (poly 0xEDB88320), init ~0, final ~.
  */
     .text
-    .globl stillvault_crc32
-    .type stillvault_crc32, @function
-stillvault_crc32:
+    .globl snapperdab_crc32
+    .type snapperdab_crc32, @function
+snapperdab_crc32:
     mov     $0xFFFFFFFF, %eax
     test    %rsi, %rsi
     je      .Ldone
@@ -27,6 +27,6 @@ stillvault_crc32:
 .Ldone:
     not     %eax
     ret
-    .size stillvault_crc32, .-stillvault_crc32
+    .size snapperdab_crc32, .-snapperdab_crc32
 
     .section .note.GNU-stack,"",@progbits

@@ -1,11 +1,11 @@
-#include "stillvault/types.hpp"
+#include "snapperdab/types.hpp"
 #include <cstdint>
 #include <cstring>
 #include <fstream>
 #include <string>
 #include <vector>
 
-namespace stillvault {
+namespace snapperdab {
 
 /* Load a raw BGRA dump: header "SVBGRA" + u32 w + u32 h + pixels */
 bool load_bgra_file(const std::string &path, FrameBgra &out) {
@@ -66,4 +66,4 @@ bool load_bmp_bgra(const std::string &path, FrameBgra &out) {
   return true;
 }
 
-} // namespace stillvault
+} // namespace snapperdab

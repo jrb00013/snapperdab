@@ -1,10 +1,10 @@
-#include "stillvault/time_util.hpp"
+#include "snapperdab/time_util.hpp"
 #include <chrono>
 #include <cstdio>
 #include <iomanip>
 #include <sstream>
 
-namespace stillvault {
+namespace snapperdab {
 
 uint64_t unix_ms_now() {
   using namespace std::chrono;
@@ -23,4 +23,4 @@ std::string pad_seq(uint64_t seq, int width) {
   return buf;
 }
 
-} // namespace stillvault
+} // namespace snapperdab

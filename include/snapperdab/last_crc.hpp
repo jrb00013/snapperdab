@@ -3,7 +3,7 @@
 #include <fstream>
 #include <string>
 
-namespace stillvault {
+namespace snapperdab {
 inline uint32_t read_last_kept_crc(const std::string &session_dir) {
   std::ifstream in(session_dir + "/index.csv");
   if (!in) return 0;

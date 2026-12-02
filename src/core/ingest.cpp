@@ -1,20 +1,20 @@
-#include "stillvault/ingest.hpp"
-#include "stillvault/crc32.hpp"
-#include "stillvault/png_write.hpp"
-#include "stillvault/time_util.hpp"
-#include "stillvault/vault.hpp"
+#include "snapperdab/ingest.hpp"
+#include "snapperdab/crc32.hpp"
+#include "snapperdab/png_write.hpp"
+#include "snapperdab/time_util.hpp"
+#include "snapperdab/vault.hpp"
 #include <filesystem>
 #include <iostream>
 
 namespace fs = std::filesystem;
-namespace stillvault {
+namespace snapperdab {
 
 IngestResult ingest_frame(const std::string &session_dir, SessionMeta &meta,
                           const FrameBgra &frame, uint32_t last_crc, bool force) {
   IngestResult r;
   if (frame.width <= 0 || frame.height <= 0 || frame.pixels.empty()) return r;
 
-  r.crc = stillvault_crc32(frame.pixels.data(), frame.pixels.size());
+  r.crc = snapperdab_crc32(frame.pixels.data(), frame.pixels.size());
   meta.frames_seen += 1;
   r.seq = meta.frames_seen;
   const uint64_t ts = unix_ms_now();
@@ -25,7 +25,7 @@ IngestResult ingest_frame(const std::string &session_dir, SessionMeta &meta,
   if (r.kept) {
     rel = "frames/" + pad_seq(meta.frames_kept + 1) + ".png";
     auto abs = fs::path(session_dir) / rel;
-    int rc = stillvault_write_png_bgra(abs.string().c_str(), frame.width, frame.height,
+    int rc = snapperdab_write_png_bgra(abs.string().c_str(), frame.width, frame.height,
                                        frame.pixels.data(), frame.pixels.size());
     if (rc != 0) {
       std::cerr << "png write failed rc=" << rc << " path=" << abs << "\n";
@@ -42,4 +42,4 @@ IngestResult ingest_frame(const std::string &session_dir, SessionMeta &meta,
   return r;
 }
 
-} // namespace stillvault
+} // namespace snapperdab

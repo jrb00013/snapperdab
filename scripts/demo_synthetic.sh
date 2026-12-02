@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-"$ROOT/build/stillvault" init --game Demo --out /tmp/stillvault-demo
-sess=$("$ROOT/build/stillvault" session --vault /tmp/stillvault-demo)
+"$ROOT/build/snapperdab" init --game Demo --out /tmp/snapperdab-demo
+sess=$("$ROOT/build/snapperdab" session --vault /tmp/snapperdab-demo)
 echo "session $sess"

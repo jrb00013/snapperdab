@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-namespace stillvault {
+namespace snapperdab {
 
 struct FrameBgra {
   int width = 0;
@@ -26,4 +26,4 @@ struct SessionMeta {
   uint64_t started_unix_ms = 0;
 };
 
-} // namespace stillvault
+} // namespace snapperdab

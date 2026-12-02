@@ -1,12 +1,12 @@
-#include "stillvault/vault.hpp"
-#include "stillvault/time_util.hpp"
-#include "stillvault/json_escape.hpp"
+#include "snapperdab/vault.hpp"
+#include "snapperdab/time_util.hpp"
+#include "snapperdab/json_escape.hpp"
 #include <filesystem>
 #include <fstream>
 #include <sstream>
 
 namespace fs = std::filesystem;
-namespace stillvault {
+namespace snapperdab {
 
 VaultPaths vault_paths(const std::string &root) {
   VaultPaths p;
@@ -26,7 +26,7 @@ bool vault_init(const std::string &root, const std::string &game, const std::str
       << "  \"game\": \"" << json_escape(game) << "\",\n"
       << "  \"iso_hint\": \"" << json_escape(iso_hint) << "\",\n"
       << "  \"created_unix_ms\": " << unix_ms_now() << ",\n"
-      << "  \"stillvault\": \"" << "0.1.0" << "\"\n"
+      << "  \"snapperdab\": \"" << "0.1.0" << "\"\n"
       << "}\n";
   return true;
 }
@@ -111,4 +111,4 @@ SessionMeta session_read_meta(const std::string &session_dir) {
   return m;
 }
 
-} // namespace stillvault
+} // namespace snapperdab

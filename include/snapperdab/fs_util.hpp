@@ -1,7 +1,7 @@
 #pragma once
 #include <filesystem>
 #include <string>
-namespace stillvault {
+namespace snapperdab {
 inline bool ensure_dir(const std::string &p) {
   std::error_code ec;
   std::filesystem::create_directories(p, ec);

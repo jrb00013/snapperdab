@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Smoke-test StillVault against a live PCSX2 Marvel Ultimate Alliance window.
+# Smoke-test Snapperdab against a live PCSX2 Marvel Ultimate Alliance window.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="$ROOT/build/stillvault"
-VAULT="${STILLVAULT_TEST_VAULT:-/tmp/stillvault-mua1-$$}"
-WINDOW="${STILLVAULT_WINDOW:-Marvel}"
+BIN="$ROOT/build/snapperdab"
+VAULT="${SNAPPERDAB_TEST_VAULT:-/tmp/snapperdab-mua1-$$}"
+WINDOW="${SNAPPERDAB_WINDOW:-Marvel}"
 
-[[ -x "$BIN" ]] || { echo "build stillvault first"; exit 1; }
+[[ -x "$BIN" ]] || { echo "build snapperdab first"; exit 1; }
 
 # Confirm MUA1 is up (do not launch/kill it).
 title="$(powershell.exe -NoProfile -Command "(Get-Process pcsx2-qt -EA SilentlyContinue).MainWindowTitle" | tr -d '\r')"
@@ -15,7 +15,7 @@ echo "$title" | grep -qi Marvel || { echo "MUA1/PCSX2 window not found — refus
 
 rm -rf "$VAULT"
 "$BIN" init --game "Marvel - Ultimate Alliance" --iso "Marvel - Ultimate Alliance (USA).iso" --out "$VAULT"
-"$BIN" grab --vault "$VAULT" --window "$WINDOW" --interval-ms 400 --count "${STILLVAULT_SMOKE_COUNT:-5}"
+"$BIN" grab --vault "$VAULT" --window "$WINDOW" --interval-ms 400 --count "${SNAPPERDAB_SMOKE_COUNT:-5}"
 "$BIN" status --vault "$VAULT"
 
 kept=$(find "$VAULT/sessions" -name '*.png' | wc -l)
