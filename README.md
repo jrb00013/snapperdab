@@ -15,3 +15,8 @@ stillvault status
 ```
 
 Stack: **C++17** core · **C** PNG/CRC glue · **x86_64 asm** frame CRC · **C#** Win32 grabber.
+
+## MUA1
+
+Live-tested against PCSX2 Marvel Ultimate Alliance without stopping the emulator.
+See `docs/MUA1_SMOKE_RESULT.md`.
