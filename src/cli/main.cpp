@@ -3,6 +3,7 @@
 #include "stillvault/time_util.hpp"
 #include "stillvault/vault.hpp"
 #include "stillvault/version.hpp"
+#include "stillvault/last_crc.hpp"
 #include <chrono>
 #include <cstdlib>
 #include <filesystem>
@@ -71,9 +72,8 @@ static int cmd_ingest(int argc, char **argv) {
   bool ok = !bmp.empty() ? load_bmp_bgra(bmp, frame) : load_bgra_file(bgra, frame);
   if (!ok) { std::cerr << "failed to load frame\n"; return 1; }
   auto meta = session_read_meta(session);
-  uint32_t last = 0;
-  // last crc from index would be ideal; force first frame keep via frames_kept==0
-  auto r = ingest_frame(session, meta, frame, last, force || meta.frames_kept == 0);
+  uint32_t last = read_last_kept_crc(session);
+  auto r = ingest_frame(session, meta, frame, last, force);
   std::cout << (r.kept ? "KEPT" : "SKIP") << " seq=" << r.seq << " crc=0x" << std::hex << r.crc
             << std::dec << " " << r.path << "\n";
   return 0;
@@ -119,7 +119,7 @@ static int cmd_grab(int argc, char **argv) {
   seed.interval_ms = interval;
   auto session = session_create(vault, seed);
   auto meta = session_read_meta(session);
-  uint32_t last_crc = 0;
+  uint32_t last_crc = read_last_kept_crc(session);
   const char *wingrab = std::getenv("STILLVAULT_WINGRAB");
   std::string grabber = wingrab ? wingrab : "tools/wingrab/WinGrab.exe";
 
