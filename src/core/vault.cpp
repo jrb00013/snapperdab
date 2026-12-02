@@ -1,5 +1,6 @@
 #include "stillvault/vault.hpp"
 #include "stillvault/time_util.hpp"
+#include "stillvault/json_escape.hpp"
 #include <filesystem>
 #include <fstream>
 #include <sstream>
@@ -22,8 +23,8 @@ bool vault_init(const std::string &root, const std::string &game, const std::str
   std::ofstream out(paths.manifest);
   if (!out) return false;
   out << "{\n"
-      << "  \"game\": \"" << game << "\",\n"
-      << "  \"iso_hint\": \"" << iso_hint << "\",\n"
+      << "  \"game\": \"" << json_escape(game) << "\",\n"
+      << "  \"iso_hint\": \"" << json_escape(iso_hint) << "\",\n"
       << "  \"created_unix_ms\": " << unix_ms_now() << ",\n"
       << "  \"stillvault\": \"" << "0.1.0" << "\"\n"
       << "}\n";
@@ -71,7 +72,7 @@ bool session_write_meta(const std::string &session_dir, const SessionMeta &meta)
   if (!out) return false;
   out << "{\n"
       << "  \"id\": \"" << meta.id << "\",\n"
-      << "  \"window\": \"" << meta.window << "\",\n"
+      << "  \"window\": \"" << json_escape(meta.window) << "\",\n"
       << "  \"interval_ms\": " << meta.interval_ms << ",\n"
       << "  \"frames_seen\": " << meta.frames_seen << ",\n"
       << "  \"frames_kept\": " << meta.frames_kept << ",\n"
