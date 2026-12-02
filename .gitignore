@@ -1,0 +1,14 @@
+/build/
+/out/
+/vaults/
+*.o
+*.a
+*.exe
+*.dll
+WinGrab.exe
+.cache/
+.vscode/
+.idea/
+*.user
+compile_commands.json
+/third_party/stb/*.o
