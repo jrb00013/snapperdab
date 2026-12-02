@@ -1,5 +1,6 @@
 #include "stillvault/types.hpp"
 #include <cstdint>
+#include <cstring>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -30,10 +31,11 @@ bool load_bmp_bgra(const std::string &path, FrameBgra &out) {
   uint8_t hdr[54];
   in.read(reinterpret_cast<char *>(hdr), 54);
   if (!in || hdr[0] != 'B' || hdr[1] != 'M') return false;
-  const int w = *(int *)&hdr[18];
-  int h = *(int *)&hdr[22];
-  const int bpp = *(short *)&hdr[28];
-  const uint32_t off = *(uint32_t *)&hdr[10];
+  int32_t w = 0, h = 0; int16_t bpp = 0; uint32_t off = 0;
+  std::memcpy(&w, hdr + 18, 4);
+  std::memcpy(&h, hdr + 22, 4);
+  std::memcpy(&bpp, hdr + 28, 2);
+  std::memcpy(&off, hdr + 10, 4);
   if (bpp != 32 && bpp != 24) return false;
   const bool bottom_up = h > 0;
   if (h < 0) h = -h;
