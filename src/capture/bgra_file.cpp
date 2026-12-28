@@ -1,4 +1,5 @@
-#include "snapperdab/types.hpp"
+#include "snapperdab/bgra_file.hpp"
+#include "snapperdab/png_read.hpp"
 #include <cstdint>
 #include <cstring>
 #include <fstream>
@@ -7,7 +8,6 @@
 
 namespace snapperdab {
 
-/* Load a raw BGRA dump: header "SVBGRA" + u32 w + u32 h + pixels */
 bool load_bgra_file(const std::string &path, FrameBgra &out) {
   std::ifstream in(path, std::ios::binary);
   if (!in) return false;
@@ -23,6 +23,17 @@ bool load_bgra_file(const std::string &path, FrameBgra &out) {
   out.pixels.resize((size_t)w * h * 4u);
   in.read(reinterpret_cast<char *>(out.pixels.data()), (std::streamsize)out.pixels.size());
   return (bool)in;
+}
+
+bool write_svbgra_file(const std::string &path, const FrameBgra &frame) {
+  std::ofstream out(path, std::ios::binary);
+  if (!out) return false;
+  out.write("SVBGRA", 6);
+  uint32_t w = (uint32_t)frame.width, h = (uint32_t)frame.height;
+  out.write(reinterpret_cast<char *>(&w), 4);
+  out.write(reinterpret_cast<char *>(&h), 4);
+  out.write(reinterpret_cast<const char *>(frame.pixels.data()), (std::streamsize)frame.pixels.size());
+  return (bool)out;
 }
 
 bool load_bmp_bgra(const std::string &path, FrameBgra &out) {
@@ -64,6 +75,16 @@ bool load_bmp_bgra(const std::string &path, FrameBgra &out) {
     }
   }
   return true;
+}
+
+bool load_frame_file(const std::string &path, FrameBgra &out) {
+  auto lower = path;
+  for (char &c : lower) if (c >= 'A' && c <= 'Z') c = (char)(c - 'A' + 'a');
+  if (lower.size() >= 4 && lower.substr(lower.size() - 4) == ".png") return load_png_bgra(path, out);
+  if (lower.size() >= 4 && lower.substr(lower.size() - 4) == ".bmp") return load_bmp_bgra(path, out);
+  if (load_bgra_file(path, out)) return true;
+  if (load_bmp_bgra(path, out)) return true;
+  return load_png_bgra(path, out);
 }
 
 } // namespace snapperdab

@@ -26,4 +26,22 @@ struct SessionMeta {
   uint64_t started_unix_ms = 0;
 };
 
+struct GameIdentity {
+  std::string game;
+  std::string iso_path;
+  std::string serial;
+  std::string source; // process, window, recent, playtime, manual
+  std::string emulator;
+};
+
+struct IndexRow {
+  uint64_t seq = 0;
+  uint32_t crc = 0;
+  std::string path;
+  uint64_t ts_ms = 0;
+  bool kept = false;
+  uint64_t phash = 0;
+  std::string reason;
+};
+
 } // namespace snapperdab

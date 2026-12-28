@@ -15,7 +15,7 @@ echo "$title" | grep -qi Marvel || { echo "MUA1/PCSX2 window not found — refus
 
 rm -rf "$VAULT"
 "$BIN" init --game "Marvel - Ultimate Alliance" --iso "Marvel - Ultimate Alliance (USA).iso" --out "$VAULT"
-"$BIN" grab --vault "$VAULT" --window "$WINDOW" --interval-ms 400 --count "${SNAPPERDAB_SMOKE_COUNT:-5}"
+"$BIN" grab --vault "$VAULT" --window "$WINDOW" --interval-ms 400 --count "${SNAPPERDAB_SMOKE_COUNT:-5}" --no-share --hotkey none
 "$BIN" status --vault "$VAULT"
 
 kept=$(find "$VAULT/sessions" -name '*.png' | wc -l)

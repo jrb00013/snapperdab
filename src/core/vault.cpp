@@ -8,6 +8,16 @@
 namespace fs = std::filesystem;
 namespace snapperdab {
 
+static std::string json_get_string(const std::string &s, const char *k) {
+  std::string key = std::string("\"") + k + "\": \"";
+  auto p = s.find(key);
+  if (p == std::string::npos) return {};
+  p += key.size();
+  auto e = s.find('"', p);
+  if (e == std::string::npos) return {};
+  return s.substr(p, e - p);
+}
+
 VaultPaths vault_paths(const std::string &root) {
   VaultPaths p;
   p.root = root;
@@ -17,32 +27,52 @@ VaultPaths vault_paths(const std::string &root) {
 }
 
 bool vault_init(const std::string &root, const std::string &game, const std::string &iso_hint) {
+  GameIdentity id;
+  id.game = game;
+  id.iso_path = iso_hint;
+  id.source = "manual";
+  return vault_init_identity(root, id);
+}
+
+bool vault_init_identity(const std::string &root, const GameIdentity &id) {
   std::error_code ec;
   fs::create_directories(fs::path(root) / "sessions", ec);
   auto paths = vault_paths(root);
   std::ofstream out(paths.manifest);
   if (!out) return false;
   out << "{\n"
-      << "  \"game\": \"" << json_escape(game) << "\",\n"
-      << "  \"iso_hint\": \"" << json_escape(iso_hint) << "\",\n"
+      << "  \"game\": \"" << json_escape(id.game) << "\",\n"
+      << "  \"iso_hint\": \"" << json_escape(id.iso_path) << "\",\n"
+      << "  \"iso_path\": \"" << json_escape(id.iso_path) << "\",\n"
+      << "  \"serial\": \"" << json_escape(id.serial) << "\",\n"
+      << "  \"emulator\": \"" << json_escape(id.emulator) << "\",\n"
+      << "  \"identity_source\": \"" << json_escape(id.source) << "\",\n"
       << "  \"created_unix_ms\": " << unix_ms_now() << ",\n"
-      << "  \"snapperdab\": \"" << "0.1.0" << "\"\n"
+      << "  \"snapperdab\": \"" << "0.2.0" << "\"\n"
       << "}\n";
   return true;
 }
 
 std::optional<std::string> vault_read_game(const std::string &root) {
+  auto id = vault_read_identity(root);
+  if (!id) return std::nullopt;
+  return id->game;
+}
+
+std::optional<GameIdentity> vault_read_identity(const std::string &root) {
   std::ifstream in(vault_paths(root).manifest);
   if (!in) return std::nullopt;
   std::stringstream ss; ss << in.rdbuf();
   auto s = ss.str();
-  auto key = std::string("\"game\": \"");
-  auto pos = s.find(key);
-  if (pos == std::string::npos) return std::nullopt;
-  pos += key.size();
-  auto end = s.find('"', pos);
-  if (end == std::string::npos) return std::nullopt;
-  return s.substr(pos, end - pos);
+  GameIdentity id;
+  id.game = json_get_string(s, "game");
+  if (id.game.empty()) return std::nullopt;
+  id.iso_path = json_get_string(s, "iso_path");
+  if (id.iso_path.empty()) id.iso_path = json_get_string(s, "iso_hint");
+  id.serial = json_get_string(s, "serial");
+  id.emulator = json_get_string(s, "emulator");
+  id.source = json_get_string(s, "identity_source");
+  return id;
 }
 
 std::string session_create(const std::string &root, const SessionMeta &seed) {
@@ -54,16 +84,18 @@ std::string session_create(const std::string &root, const SessionMeta &seed) {
   if (m.started_unix_ms == 0) m.started_unix_ms = unix_ms_now();
   session_write_meta(dir.string(), m);
   std::ofstream idx(dir / "index.csv");
-  idx << "seq,crc,path,ts_ms,kept\n";
+  idx << "seq,crc,path,ts_ms,kept,phash,reason\n";
   return dir.string();
 }
 
 bool session_append_index(const std::string &session_dir, uint64_t seq, uint32_t crc,
-                          const std::string &rel_path, uint64_t ts_ms, bool kept) {
+                          const std::string &rel_path, uint64_t ts_ms, bool kept,
+                          uint64_t phash, const std::string &reason) {
   std::ofstream idx(fs::path(session_dir) / "index.csv", std::ios::app);
   if (!idx) return false;
   idx << seq << ",0x" << std::hex << crc << std::dec << "," << rel_path << ","
-      << ts_ms << "," << (kept ? 1 : 0) << "\n";
+      << ts_ms << "," << (kept ? 1 : 0) << ",0x" << std::hex << phash << std::dec
+      << "," << reason << "\n";
   return true;
 }
 
