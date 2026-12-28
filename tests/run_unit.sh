@@ -10,7 +10,6 @@ python3 - <<'PY' "$TMP/a.bmp"
 import struct, sys
 path = sys.argv[1]
 w, h = 2, 2
-# BGRA pixels top-left red, etc — store bottom-up for BMP
 pixels = bytes([
   0,0,255,255,  0,255,0,255,   # bottom row: blue, green
   255,0,0,255,  255,255,255,255 # top row: red, white
@@ -32,8 +31,8 @@ PY
 
 "$BIN" init --game "UnitTest" --iso "test.iso" --out "$TMP/vault"
 sess=$("$BIN" session --vault "$TMP/vault" --window unit)
-"$BIN" ingest --session "$sess" --bmp "$TMP/a.bmp"
-"$BIN" ingest --session "$sess" --bmp "$TMP/a.bmp"   # should SKIP
+"$BIN" ingest --session "$sess" --bmp "$TMP/a.bmp" --exact
+"$BIN" ingest --session "$sess" --bmp "$TMP/a.bmp" --exact   # should SKIP
 "$BIN" ingest --session "$sess" --bmp "$TMP/a.bmp" --force
 kept=$(find "$sess/frames" -name '*.png' | wc -l)
 [[ "$kept" == "2" ]] || { echo "expected 2 kept got $kept"; exit 1; }
