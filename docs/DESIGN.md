@@ -9,8 +9,8 @@ with huge stretches of identical frames. Capture **stills**, keep only what
 
 ## 2. Outsider Loop
 
-Don't fight the capture stack (WGC/F11/CouchLink). Stand beside it: BitBlt /
-PrintWindow the HWND, hash each frame with a tiny asm CRC32, skip duplicates.
+Stand beside the emulator: native X11 on Linux, PrintWindow/WGC on Windows.
+Hash each frame with asm CRC32 and a dHash, skip duplicates and near-duplicates.
 ISO nights become a browseable contact sheet, not a multi-GB mkv.
 
 ## 3. System Fix
@@ -19,12 +19,14 @@ A vault layout that outlives any one stream:
 
 ```
 vault/
-  manifest.json          # game, iso hint, created_at
+  manifest.json          # game, iso hint, serial, created_at
   sessions/<id>/
     meta.json            # interval, window title, counts
     frames/000001.png
     frames/000002.png
-    index.csv            # seq,crc,path,ts_ms,kept
+    index.csv            # seq,crc,path,ts_ms,kept,phash,reason
+    sheet.png
+    gallery.html
 ```
 
 ## Modules
@@ -32,8 +34,13 @@ vault/
 | Module | Lang | Role |
 |--------|------|------|
 | `core/vault` | C++ | layout, manifest, session |
-| `core/png_write` | C | stb_image_write wrapper |
-| `asm/frame_crc32` | asm | fast BGRA CRC for dedupe |
+| `core/png_write` | C | BGRA → PNG |
+| `core/png_read` | C++ | PNG → BGRA for sheets |
+| `asm/frame_crc32` | asm | fast BGRA CRC for exact dedupe |
+| `core/phash` | C++ | dHash near-dup |
+| `core/identity` | C++ | PCSX2 ISO / serial fingerprint |
+| `capture/x11_grab` | C++ | native Linux window grab |
 | `capture/ingest` | C++ | BGRA → vault |
-| `WinGrab` | C# | HWND BitBlt → BGRA/BMP |
-| `cli` | C++ | `init` / `grab` / `ingest` / `status` |
+| `WinGrab` | C# | HWND GDI / optional WGC → BGRA stream |
+| `input/force_keep` | C++ | F8, DualSense Share, stdin |
+| `cli` | C++ | `init` / `identify` / `grab` / `sheet` / `status` |

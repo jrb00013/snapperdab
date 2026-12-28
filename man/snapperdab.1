@@ -3,4 +3,10 @@
 snapperdab \- still-image gameplay vault
 .SH SYNOPSIS
 .B snapperdab
-init|session|ingest|grab|status
+init|identify|session|ingest|grab|sheet|status
+.SH DESCRIPTION
+CRC and dHash deduped stills from an emulator or game window.
+.SH COMMANDS
+.TP
+.B grab --vault DIR --window NEEDLE --count 0
+Keep capturing until Ctrl-C. F8, DualSense Share, or k force-keeps a frame.
